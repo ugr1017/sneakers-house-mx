@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sneakers House MX — Mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f3ef;
+    --accent: #e84c1e;
+    --accent2: #f5c518;
+    --gray: #1e1e1e;
+    --muted: #888;
+    --border: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #111;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* ========== SHOWCASE WRAPPER ========== */
+  .showcase-header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: var(--black);
+    border-bottom: 1px solid var(--border);
+  }
+  .showcase-header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    letter-spacing: 0.05em;
+    color: var(--white);
+    line-height: 1;
+  }
+  .showcase-header h1 span { color: var(--accent); }
+  .showcase-header p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .device-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 30px 20px;
+    background: var(--black);
+  }
+  .tab-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 8px 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--accent);
+    color: var(--white);
+    border-color: var(--accent);
+  }
+
+  .device-section {
+    display: none;
+    padding: 40px 20px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .device-section.active { display: block; }
+
+  /* ========== DEVICE FRAMES ========== */
+  .device-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  /* Desktop Frame */
+  .desktop-frame {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #222;
+    border-radius: 12px 12px 0 0;
+    padding: 12px 12px 0;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+  .desktop-topbar {
+    background: #333;
+    border-radius: 8px 8px 0 0;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #ffbd2e; }
+  .dot.g { background: #28ca41; }
+  .url-bar {
+    flex: 1;
+    background: #1a1a1a;
+    border-radius: 4px;
+    height: 22px;
+    margin: 0 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: #666;
+  }
+  .desktop-screen {
+    background: var(--white);
+    overflow: hidden;
+    border-radius: 0;
+  }
+  .desktop-stand {
+    width: 200px;
+    height: 20px;
+    background: #222;
+    margin: 0 auto;
+    clip-path: trapezoid;
+  }
+
+  /* Tablet Frame */
+  .tablet-frame {
+    width: 100%;
+    max-width: 768px;
+    margin: 0 auto;
+    background: #222;
+    border-radius: 20px;
+    padding: 18px 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .tablet-btn {
+    position: absolute;
+    right: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 40px;
+    background: #333;
+    border-radius: 2px 0 0 2px;
+  }
+  .tablet-home {
+    width: 40px;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    margin: 10px auto 0;
+  }
+  .tablet-camera {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #333;
+    margin: 0 auto 8px;
+  }
+  .tablet-screen {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  /* Mobile Frame */
+  .mobile-frame {
+    width: 100%;
+    max-width: 375px;
+    margin: 0 auto;
+    background: #1a1a1a;
+    border-radius: 40px;
+    padding: 14px 6px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+    position: relative;
+    border: 2px solid #333;
+  }
+  .mobile-notch {
+    width: 120px;
+    height: 28px;
+    background: #1a1a1a;
+    border-radius: 0 0 18px 18px;
+    margin: 0 auto 8px;
+    position: relative;
+    z-index: 10;
+  }
+  .mobile-screen {
+    background: var(--white);
+    border-radius: 28px;
+    overflow: hidden;
+    min-height: 600px;
+  }
+  .mobile-home-bar {
+    width: 100px;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    margin: 10px auto 0;
+  }
+
+  /* ========== WEBSITE CONTENT ========== */
+
+  /* --- NAVBAR --- */
+  .site-nav {
+    background: var(--black);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .site-nav .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+  .site-nav .logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #aaa;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-actions .cart-icon {
+    width: 20px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  /* --- HERO --- */
+  .hero {
+    background: var(--black);
+    min-height: 480px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-left {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: 0.03em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    color: var(--accent);
+    font-style: normal;
+    display: block;
+  }
+  .hero p {
+    font-size: 0.85rem;
+    color: #888;
+    line-height: 1.7;
+    max-width: 320px;
+    margin-bottom: 32px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    width: fit-content;
+  }
+  .btn-primary::after { content: '→'; }
+  .hero-right {
+    background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-shoe-placeholder {
+    width: 280px;
+    height: 280px;
+    border: 2px dashed #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    position: relative;
+  }
+  .hero-shoe-placeholder::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px dashed #222;
+    border-radius: 50%;
+  }
+  .badge-oferta {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--accent2);
+    color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    padding: 8px 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* --- BRANDS --- */
+  .brands-bar {
+    background: var(--white);
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    border-bottom: 1px solid #ddd;
+  }
+  .brands-bar span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: #bbb;
+    letter-spacing: 0.1em;
+  }
+  .brand-active {
+    color: var(--black) !important;
+  }
+
+  /* --- CATALOG SECTION --- */
+  .section {
+    background: var(--white);
+    padding: 48px 40px;
+  }
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 12px;
+  }
+  .section-title h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--black);
+    letter-spacing: 0.05em;
+  }
+  .section-title a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .product-card {
+    border: 1px solid #e5e5e5;
+    overflow: hidden;
+    transition: all 0.2s;
+    cursor: pointer;
+    background: white;
+  }
+  .product-img {
+    width: 100%;
+    padding-bottom: 100%;
+    background: #f0eeea;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-img-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shoe-icon {
+    width: 80px;
+    height: 40px;
+    border-radius: 40px 40px 10px 10px;
+    opacity: 0.3;
+  }
+  .shoe-icon.nike { background: #222; }
+  .shoe-icon.puma { background: #d44; }
+  .shoe-icon.nb { background: #3355aa; }
+  .shoe-icon.asics { background: #225599; }
+  .product-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--accent);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.5rem;
+    padding: 3px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .product-info {
+    padding: 14px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .product-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 4px;
+  }
+  .product-name {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .price-old {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    color: #bbb;
+    text-decoration: line-through;
+  }
+
+  /* --- PROMO BANNER --- */
+  .promo-banner {
+    background: var(--accent);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+  }
+  .promo-banner h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: white;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .promo-banner p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.8rem;
+    margin-top: 8px;
+  }
+  .btn-white {
+    background: white;
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* --- CATEGORIES --- */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 32px 40px;
+    background: var(--black);
+  }
+  .cat-card {
+    background: var(--gray);
+    padding: 28px 20px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cat-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+  .cat-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+  .cat-info span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    color: var(--muted);
+  }
+
+  /* --- FOOTER --- */
+  .site-footer {
+    background: var(--black);
+    border-top: 2px solid var(--accent);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .footer-brand .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--white);
+  }
+  .footer-brand .logo span { color: var(--accent); }
+  .footer-brand p {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 12px;
+    line-height: 1.7;
+    max-width: 220px;
+  }
+  .footer-col h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    font-size: 0.75rem;
+    color: #666;
+    margin-bottom: 8px;
+  }
+
+  /* ========== MOBILE-SPECIFIC STYLES ========== */
+  .mobile-nav {
+    background: var(--black);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--accent);
+  }
+  .mobile-nav .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--white);
+  }
+  .mobile-nav .logo span { color: var(--accent); }
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--white);
+  }
+  .mobile-hero {
+    background: var(--black);
+    padding: 32px 20px;
+    text-align: center;
+  }
+  .mobile-hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--white);
+    line-height: 0.9;
+    margin-bottom: 12px;
+  }
+  .mobile-hero h1 em {
+    color: var(--accent);
+    font-style: normal;
+    display: block;
+  }
+  .mobile-hero p {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .mobile-brands {
+    background: var(--white);
+    padding: 14px 20px;
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    border-bottom: 1px solid #ddd;
+  }
+  .mobile-brands span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: #bbb;
+    white-space: nowrap;
+    letter-spacing: 0.1em;
+  }
+  .mobile-product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 16px;
+    background: var(--white);
+  }
+  .mobile-cats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--black);
+  }
+  .mobile-cat {
+    background: var(--gray);
+    padding: 18px 14px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mobile-cat h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    color: var(--white);
+  }
+  .mobile-bottom-nav {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    text-align: center;
+    gap: 4px;
+    position: sticky;
+    bottom: 0;
+  }
+  .mobile-nav-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.45rem;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+  .mobile-nav-item.active { color: var(--accent); }
+  .nav-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #222;
+  }
+  .mobile-nav-item.active .nav-dot { background: var(--accent); }
+
+  /* ========== TABLET STYLES ========== */
+  .tablet-nav {
+    background: var(--black);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .tablet-nav .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--white);
+  }
+  .tablet-nav .logo span { color: var(--accent); }
+  .tablet-nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+  .tablet-nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #aaa;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .tablet-hero {
+    background: var(--black);
+    min-height: 300px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .tablet-hero-left {
+    padding: 40px 28px;
+  }
+  .tablet-hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--white);
+    line-height: 0.9;
+    margin-bottom: 16px;
+  }
+  .tablet-hero h1 em {
+    color: var(--accent);
+    font-style: normal;
+    display: block;
+  }
+  .tablet-hero p {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    max-width: 260px;
+  }
+  .tablet-hero-right {
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tablet-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 28px 24px;
+    background: var(--white);
+  }
+  .tablet-cats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 16px 24px;
+    background: var(--black);
+  }
+
+  /* ========== PAGE SWITCHER ========== */
+  .page-label {
+    text-align: center;
+    padding: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+  .pages-row {
+    display: flex;
+    gap: 40px;
+    overflow-x: auto;
+    padding: 0 20px;
+    align-items: flex-start;
+  }
+  .page-item {
+    flex-shrink: 0;
+  }
+
+  /* scrollbar */
+  .pages-row::-webkit-scrollbar { height: 4px; }
+  .pages-row::-webkit-scrollbar-track { background: #222; }
+  .pages-row::-webkit-scrollbar-thumb { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="showcase-header">
+  <h1>Sneakers <span>House</span> MX</h1>
+  <p>Mockups · Multi-Device Preview · UI Design System</p>
+</div>
+
+<div class="device-tabs">
+  <button class="tab-btn active" onclick="showDevice('desktop')">🖥 Desktop</button>
+  <button class="tab-btn" onclick="showDevice('tablet')">📱 Tablet</button>
+  <button class="tab-btn" onclick="showDevice('mobile')">📲 Mobile</button>
+  <button class="tab-btn" onclick="showDevice('all')">◈ Todos</button>
+</div>
+
+<!-- ===================== DESKTOP ===================== -->
+<div id="desktop" class="device-section active">
+  <div class="device-label">Desktop · 1440px — Página Principal (Home)</div>
+  <div class="desktop-frame">
+    <div class="desktop-topbar">
+      <div class="dot r"></div>
+      <div class="dot y"></div>
+      <div class="dot g"></div>
+      <div class="url-bar">sneakershousemx.com</div>
+    </div>
+    <div class="desktop-screen">
+      <!-- NAV -->
+      <nav class="site-nav">
+        <div class="logo">Sneakers<span>House</span>MX</div>
+        <ul class="nav-links">
+          <li><a href="#">Catálogo</a></li>
+          <li><a href="#">Nike</a></li>
+          <li><a href="#">Puma</a></li>
+          <li><a href="#">New Balance</a></li>
+          <li><a href="#">Accesorios</a></li>
+          <li><a href="#">Infantil</a></li>
+          <li><a href="#">Nosotros</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+        <div class="nav-actions">
+          <div style="font-size:0.75rem;color:#888;font-family:'Space Mono',monospace;">🔍</div>
+          <div class="cart-icon">3</div>
+        </div>
+      </nav>
+
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-tag">Nueva colección 2025</div>
+          <h1>Las Mejores <em>Sneakers</em> en México</h1>
+          <p>Encuentra tu par perfecto entre las marcas más exclusivas del mundo. Nike, Puma, New Balance y más.</p>
+          <a class="btn-primary">Ver Catálogo</a>
+        </div>
+        <div class="hero-right">
+          <div class="badge-oferta">OFERTA 30%</div>
+          <div class="hero-shoe-placeholder">FOTO PRODUCTO</div>
+        </div>
+      </div>
+
+      <!-- BRANDS -->
+      <div class="brands-bar">
+        <span class="brand-active">NIKE</span>
+        <span>PUMA</span>
+        <span>NEW BALANCE</span>
+        <span>ADIDAS</span>
+        <span>VANS</span>
+        <span>CONVERSE</span>
+      </div>
+
+      <!-- CATALOG SECTION -->
+      <div class="section">
+        <div class="section-title">
+          <h2>Catálogo Destacado</h2>
+          <a href="#">Ver todo →</a>
+        </div>
+        <div class="product-grid">
+          <div class="product-card">
+            <div class="product-img">
+              <div class="product-tag">NUEVO</div>
+              <div class="product-img-inner"><div class="shoe-icon nike"></div></div>
+            </div>
+            <div class="product-info">
+              <div class="product-brand">Nike</div>
+              <div class="product-name">Air Max 270 React</div>
+              <div class="product-price">$2,890 <span class="price-old">$3,500</span></div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img">
+              <div class="product-img-inner"><div class="shoe-icon puma"></div></div>
+            </div>
+            <div class="product-info">
+              <div class="product-brand">Puma</div>
+              <div class="product-name">RS-X Reinvention</div>
+              <div class="product-price">$1,990</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img">
+              <div class="product-tag">OFERTA</div>
+              <div class="product-img-inner"><div class="shoe-icon nb"></div></div>
+            </div>
+            <div class="product-info">
+              <div class="product-brand">New Balance</div>
+              <div class="product-name">990v5 Made in USA</div>
+              <div class="product-price">$3,490 <span class="price-old">$4,200</span></div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img">
+              <div class="product-img-inner"><div class="shoe-icon asics"></div></div>
+            </div>
+            <div class="product-info">
+              <div class="product-brand">Asics</div>
+              <div class="product-name">Gel-Kayano 29</div>
+              <div class="product-price">$2,290</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMO BANNER -->
+      <div class="promo-banner">
+        <div>
+          <h2>Ofertas y Promociones Exclusivas</h2>
+          <p>Hasta 40% de descuento en modelos seleccionados · Envío gratis a todo México</p>
+        </div>
+        <button class="btn-white">Ver Ofertas</button>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="categories-grid">
+        <div class="cat-card"><div class="cat-icon">👟</div><div class="cat-info"><h3>Hombres</h3><span>+120 modelos</span></div></div>
+        <div class="cat-card"><div class="cat-icon">👠</div><div class="cat-info"><h3>Mujeres</h3><span>+95 modelos</span></div></div>
+        <div class="cat-card"><div class="cat-icon">🧒</div><div class="cat-info"><h3>Infantil</h3><span>+60 modelos</span></div></div>
+        <div class="cat-card"><div class="cat-icon">🎒</div><div class="cat-info"><h3>Accesorios</h3><span>Bolsas, gorras, calcetas</span></div></div>
+        <div class="cat-card"><div class="cat-icon">🧴</div><div class="cat-info"><h3>Limpieza</h3><span>Kits profesionales</span></div></div>
+        <div class="cat-card"><div class="cat-icon">⭐</div><div class="cat-info"><h3>Ofertas</h3><span>Hasta 40% off</span></div></div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="site-footer">
+        <div class="footer-brand">
+          <div class="logo">Sneakers<span>House</span>MX</div>
+          <p>Tu destino número uno para sneakers auténticas en México. Calidad garantizada, estilo sin límites.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Tienda</h4>
+          <ul>
+            <li>Catálogo</li><li>Ofertas</li><li>Novedades</li><li>Marcas</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Información</h4>
+          <ul>
+            <li>Nosotros</li><li>Blog</li><li>FAQ</li><li>Contacto</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Políticas</h4>
+          <ul>
+            <li>Devoluciones</li><li>Reglamento</li><li>Privacidad</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TABLET ===================== -->
+<div id="tablet" class="device-section">
+  <div class="device-label">Tablet · 768px — Página Principal (Home)</div>
+  <div class="tablet-frame">
+    <div class="tablet-camera"></div>
+    <div class="tablet-screen">
+      <!-- NAV -->
+      <nav class="tablet-nav">
+        <div class="logo">SneakersHouseMX</div>
+        <ul class="tablet-nav-links">
+          <li><a href="#">Catálogo</a></li>
+          <li><a href="#">Marcas</a></li>
+          <li><a href="#">Accesorios</a></li>
+          <li><a href="#">Nosotros</a></li>
+        </ul>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div style="font-size:0.75rem;color:#888;">🔍</div>
+          <div class="cart-icon">3</div>
+        </div>
+      </nav>
+
+      <!-- HERO -->
+      <div class="tablet-hero">
+        <div class="tablet-hero-left">
+          <div class="hero-tag" style="font-size:0.55rem;">Nueva colección 2025</div>
+          <h1 style="font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--white);line-height:0.95;margin-bottom:14px;">Las Mejores <em style="color:var(--accent);font-style:normal;display:block;">Sneakers</em> en México</h1>
+          <p style="font-size:0.72rem;color:#888;margin-bottom:18px;line-height:1.6;max-width:240px;">Nike, Puma, New Balance y más marcas exclusivas.</p>
+          <a class="btn-primary" style="font-size:0.6rem;padding:10px 20px;">Ver Catálogo</a>
+        </div>
+        <div class="tablet-hero-right">
+          <div style="width:160px;height:160px;border:2px dashed #333;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#333;font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.1em;">FOTO PRODUCTO</div>
+        </div>
+      </div>
+
+      <!-- BRANDS -->
+      <div style="background:var(--white);padding:12px 24px;display:flex;gap:24px;border-bottom:1px solid #ddd;overflow-x:auto;">
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#222;letter-spacing:0.1em;">NIKE</span>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#bbb;letter-spacing:0.1em;">PUMA</span>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#bbb;letter-spacing:0.1em;">NEW BALANCE</span>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#bbb;letter-spacing:0.1em;">ADIDAS</span>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div style="background:var(--white);padding:24px;">
+        <div class="section-title" style="margin-bottom:20px;">
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--black);letter-spacing:0.05em;">Catálogo Destacado</h2>
+          <a style="font-family:'Space Mono',monospace;font-size:0.55rem;color:var(--accent);text-decoration:none;">Ver todo →</a>
+        </div>
+        <div class="tablet-product-grid">
+          <div class="product-card">
+            <div class="product-img" style="padding-bottom:80%;">
+              <div class="product-tag">NUEVO</div>
+              <div class="product-img-inner"><div class="shoe-icon nike"></div></div>
+            </div>
+            <div class="product-info">
+              <div class="product-brand">Nike</div>
+              <div class="product-name" style="font-size:0.75rem;">Air Max 270</div>
+              <div class="product-price" style="font-size:1.1rem;">$2,890</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img" style="padding-bottom:80%;">
+              <div class="product-img-inner"><div class="shoe-icon puma"></div></div>
+            </div>
+            <div class="product-info">
+              <div class="product-brand">Puma</div>
+              <div class="product-name" style="font-size:0.75rem;">RS-X Reinvention</div>
+              <div class="product-price" style="font-size:1.1rem;">$1,990</div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-img" style="padding-bottom:80%;">
+              <div class="product-tag">OFERTA</div>
+              <div class="product-img-inner"><div class="shoe-icon nb"></div></div>
+            </div>
+            <div class="product-info">
+              <div class="product-brand">New Balance</div>
+              <div class="product-name" style="font-size:0.75rem;">990v5</div>
+              <div class="product-price" style="font-size:1.1rem;">$3,490</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMO -->
+      <div class="promo-banner" style="padding:28px 24px;">
+        <div>
+          <h2 style="font-size:1.8rem;">Ofertas Exclusivas</h2>
+          <p style="font-size:0.7rem;">Hasta 40% off · Envío gratis</p>
+        </div>
+        <button class="btn-white" style="font-size:0.6rem;padding:10px 18px;">Ver Ofertas</button>
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="tablet-cats">
+        <div class="cat-card" style="padding:18px 14px;">
+          <div class="cat-icon" style="width:32px;height:32px;font-size:0.8rem;">👟</div>
+          <div class="cat-info"><h3 style="font-size:0.9rem;">Hombres</h3></div>
+        </div>
+        <div class="cat-card" style="padding:18px 14px;">
+          <div class="cat-icon" style="width:32px;height:32px;font-size:0.8rem;">👠</div>
+          <div class="cat-info"><h3 style="font-size:0.9rem;">Mujeres</h3></div>
+        </div>
+        <div class="cat-card" style="padding:18px 14px;">
+          <div class="cat-icon" style="width:32px;height:32px;font-size:0.8rem;">🧒</div>
+          <div class="cat-info"><h3 style="font-size:0.9rem;">Infantil</h3></div>
+        </div>
+      </div>
+
+      <!-- FOOTER MINI -->
+      <div style="background:var(--black);border-top:2px solid var(--accent);padding:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--white);">Sneakers<span style="color:var(--accent);">House</span>MX</div>
+          <p style="font-size:0.65rem;color:#666;margin-top:8px;line-height:1.6;">Tu destino para sneakers en México.</p>
+        </div>
+        <div>
+          <h4 style="font-family:'Space Mono',monospace;font-size:0.55rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:12px;">Tienda</h4>
+          <p style="font-size:0.65rem;color:#666;line-height:2;">Catálogo · Ofertas · Marcas</p>
+        </div>
+        <div>
+          <h4 style="font-family:'Space Mono',monospace;font-size:0.55rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:12px;">Info</h4>
+          <p style="font-size:0.65rem;color:#666;line-height:2;">FAQ · Blog · Devoluciones</p>
+        </div>
+      </div>
+    </div>
+    <div class="tablet-home"></div>
+    <div class="tablet-btn"></div>
+  </div>
+</div>
+
+<!-- ===================== MOBILE ===================== -->
+<div id="mobile" class="device-section">
+  <div class="device-label">Mobile · 375px — Página Principal (Home)</div>
+  <div class="mobile-frame">
+    <div class="mobile-notch"></div>
+    <div class="mobile-screen">
+      <!-- NAV -->
+      <nav class="mobile-nav">
+        <div class="logo">Sneakers<span style="color:var(--accent);">House</span>MX</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="cart-icon">3</div>
+          <div class="hamburger">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- HERO MOBILE -->
+      <div class="mobile-hero">
+        <div style="font-family:'Space Mono',monospace;font-size:0.55rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:6px;"><span style="display:inline-block;width:14px;height:2px;background:var(--accent);"></span>Nueva colección 2025</div>
+        <h1 class="mobile-hero h1" style="font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--white);line-height:0.9;margin-bottom:12px;">Las Mejores <em style="color:var(--accent);font-style:normal;display:block;">Sneakers</em> en México</h1>
+        <p class="mobile-hero p" style="font-size:0.72rem;color:#888;margin-bottom:20px;line-height:1.6;">Nike, Puma, New Balance y más marcas exclusivas en un solo lugar.</p>
+        <div style="width:140px;height:140px;border:2px dashed #333;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#444;font-family:'Space Mono',monospace;font-size:0.45rem;letter-spacing:0.1em;margin:0 auto 20px;">FOTO PRODUCTO</div>
+        <a class="btn-primary" style="font-size:0.6rem;padding:12px 24px;margin:0 auto;">Ver Catálogo</a>
+      </div>
+
+      <!-- BRANDS -->
+      <div class="mobile-brands">
+        <span style="color:#222;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.1em;">NIKE</span>
+        <span style="color:#bbb;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.1em;">PUMA</span>
+        <span style="color:#bbb;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.1em;">NEW BALANCE</span>
+        <span style="color:#bbb;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.1em;">ADIDAS</span>
+      </div>
+
+      <!-- SECTION TITLE -->
+      <div style="background:var(--white);padding:16px 16px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--black);padding-bottom:8px;margin-bottom:12px;">
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--black);letter-spacing:0.05em;">Destacados</h2>
+          <a style="font-family:'Space Mono',monospace;font-size:0.5rem;color:var(--accent);text-decoration:none;">Ver todo →</a>
+        </div>
+      </div>
+
+      <!-- PRODUCTS 2COL -->
+      <div class="mobile-product-grid">
+        <div class="product-card">
+          <div class="product-img" style="padding-bottom:100%;">
+            <div class="product-tag">NUEVO</div>
+            <div class="product-img-inner"><div class="shoe-icon nike"></div></div>
+          </div>
+          <div class="product-info" style="padding:10px;">
+            <div class="product-brand" style="font-size:0.45rem;">Nike</div>
+            <div class="product-name" style="font-size:0.7rem;">Air Max 270</div>
+            <div class="product-price" style="font-size:1rem;">$2,890</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="padding-bottom:100%;">
+            <div class="product-img-inner"><div class="shoe-icon puma"></div></div>
+          </div>
+          <div class="product-info" style="padding:10px;">
+            <div class="product-brand" style="font-size:0.45rem;">Puma</div>
+            <div class="product-name" style="font-size:0.7rem;">RS-X</div>
+            <div class="product-price" style="font-size:1rem;">$1,990</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="padding-bottom:100%;">
+            <div class="product-tag">OFERTA</div>
+            <div class="product-img-inner"><div class="shoe-icon nb"></div></div>
+          </div>
+          <div class="product-info" style="padding:10px;">
+            <div class="product-brand" style="font-size:0.45rem;">New Balance</div>
+            <div class="product-name" style="font-size:0.7rem;">990v5</div>
+            <div class="product-price" style="font-size:1rem;">$3,490</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="padding-bottom:100%;">
+            <div class="product-img-inner"><div class="shoe-icon asics"></div></div>
+          </div>
+          <div class="product-info" style="padding:10px;">
+            <div class="product-brand" style="font-size:0.45rem;">Asics</div>
+            <div class="product-name" style="font-size:0.7rem;">Gel-Kayano</div>
+            <div class="product-price" style="font-size:1rem;">$2,290</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMO MOBILE -->
+      <div style="background:var(--accent);padding:24px 20px;text-align:center;">
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:white;line-height:1;margin-bottom:8px;">Ofertas Exclusivas</h2>
+        <p style="font-size:0.65rem;color:rgba(255,255,255,0.8);margin-bottom:16px;">Hasta 40% off · Envío gratis a México</p>
+        <button class="btn-white" style="font-size:0.6rem;padding:10px 20px;">Ver Ofertas</button>
+      </div>
+
+      <!-- CATEGORIES MOBILE -->
+      <div class="mobile-cats">
+        <div class="mobile-cat">
+          <div class="cat-icon" style="width:30px;height:30px;font-size:0.75rem;">👟</div>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:0.85rem;color:var(--white);">Hombres</h3>
+        </div>
+        <div class="mobile-cat">
+          <div class="cat-icon" style="width:30px;height:30px;font-size:0.75rem;">👠</div>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:0.85rem;color:var(--white);">Mujeres</h3>
+        </div>
+        <div class="mobile-cat">
+          <div class="cat-icon" style="width:30px;height:30px;font-size:0.75rem;">🧒</div>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:0.85rem;color:var(--white);">Infantil</h3>
+        </div>
+        <div class="mobile-cat">
+          <div class="cat-icon" style="width:30px;height:30px;font-size:0.75rem;">🎒</div>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:0.85rem;color:var(--white);">Accesorios</h3>
+        </div>
+      </div>
+
+      <!-- BOTTOM NAV -->
+      <div class="mobile-bottom-nav">
+        <div class="mobile-nav-item active">
+          <div class="nav-dot"></div>
+          <span>Inicio</span>
+        </div>
+        <div class="mobile-nav-item">
+          <div class="nav-dot"></div>
+          <span>Catálogo</span>
+        </div>
+        <div class="mobile-nav-item">
+          <div class="nav-dot" style="background:var(--accent);border-radius:50%;width:28px;height:28px;margin-top:-8px;box-shadow:0 0 0 3px #111;"></div>
+          <span>Buscar</span>
+        </div>
+        <div class="mobile-nav-item">
+          <div class="nav-dot"></div>
+          <span>Ofertas</span>
+        </div>
+        <div class="mobile-nav-item">
+          <div class="nav-dot"></div>
+          <span>Mi cuenta</span>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-home-bar"></div>
+  </div>
+</div>
+
+<!-- ===================== ALL DEVICES ===================== -->
+<div id="all" class="device-section">
+  <div style="display:grid;grid-template-columns:1fr 420px 220px;gap:32px;align-items:start;">
+
+    <!-- Desktop mini -->
+    <div>
+      <div class="device-label">🖥 Desktop · 1440px</div>
+      <div style="background:#222;border-radius:8px 8px 0 0;padding:8px;">
+        <div style="background:#333;border-radius:4px 4px 0 0;padding:6px 10px;display:flex;align-items:center;gap:6px;margin-bottom:0;">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <div class="url-bar" style="height:16px;font-size:0.5rem;">sneakershousemx.com</div>
+        </div>
+        <div style="background:var(--white);overflow:hidden;">
+          <nav class="site-nav" style="height:44px;padding:0 20px;">
+            <div class="logo" style="font-size:1.1rem;">Sneakers<span>House</span>MX</div>
+            <ul class="nav-links" style="gap:14px;">
+              <li><a href="#" style="font-size:0.55rem;">Catálogo</a></li>
+              <li><a href="#" style="font-size:0.55rem;">Nike</a></li>
+              <li><a href="#" style="font-size:0.55rem;">Puma</a></li>
+              <li><a href="#" style="font-size:0.55rem;">New Balance</a></li>
+              <li><a href="#" style="font-size:0.55rem;">Accesorios</a></li>
+            </ul>
+            <div class="cart-icon" style="width:16px;height:16px;font-size:0.45rem;">3</div>
+          </nav>
+          <div class="hero" style="min-height:200px;">
+            <div class="hero-left" style="padding:30px 24px;">
+              <div class="hero-tag" style="font-size:0.5rem;margin-bottom:8px;">Nueva colección 2025</div>
+              <h1 style="font-size:2rem;margin-bottom:12px;">Las Mejores <em>Sneakers</em></h1>
+              <p style="font-size:0.6rem;margin-bottom:14px;max-width:200px;">Nike, Puma, New Balance y más.</p>
+              <a class="btn-primary" style="font-size:0.5rem;padding:8px 16px;">Ver Catálogo</a>
+            </div>
+            <div class="hero-right">
+              <div style="width:120px;height:120px;border:2px dashed #333;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#333;font-size:0.45rem;font-family:'Space Mono',monospace;">FOTO</div>
+            </div>
+          </div>
+          <div style="background:var(--white);padding:16px 20px;">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+              <div class="product-card"><div class="product-img" style="padding-bottom:70%;"><div class="product-tag" style="font-size:0.4rem;">NUEVO</div><div class="product-img-inner"><div class="shoe-icon nike"></div></div></div><div class="product-info" style="padding:8px;"><div class="product-brand" style="font-size:0.4rem;">Nike</div><div class="product-name" style="font-size:0.6rem;">Air Max 270</div><div class="product-price" style="font-size:0.85rem;">$2,890</div></div></div>
+              <div class="product-card"><div class="product-img" style="padding-bottom:70%;"><div class="product-img-inner"><div class="shoe-icon puma"></div></div></div><div class="product-info" style="padding:8px;"><div class="product-brand" style="font-size:0.4rem;">Puma</div><div class="product-name" style="font-size:0.6rem;">RS-X</div><div class="product-price" style="font-size:0.85rem;">$1,990</div></div></div>
+              <div class="product-card"><div class="product-img" style="padding-bottom:70%;"><div class="product-img-inner"><div class="shoe-icon nb"></div></div></div><div class="product-info" style="padding:8px;"><div class="product-brand" style="font-size:0.4rem;">New Balance</div><div class="product-name" style="font-size:0.6rem;">990v5</div><div class="product-price" style="font-size:0.85rem;">$3,490</div></div></div>
+              <div class="product-card"><div class="product-img" style="padding-bottom:70%;"><div class="product-img-inner"><div class="shoe-icon asics"></div></div></div><div class="product-info" style="padding:8px;"><div class="product-brand" style="font-size:0.4rem;">Asics</div><div class="product-name" style="font-size:0.6rem;">Gel-Kayano</div><div class="product-price" style="font-size:0.85rem;">$2,290</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tablet mini -->
+    <div>
+      <div class="device-label">📱 Tablet · 768px</div>
+      <div class="tablet-frame" style="max-width:100%;">
+        <div class="tablet-camera"></div>
+        <div class="tablet-screen">
+          <nav class="tablet-nav" style="height:44px;padding:0 16px;">
+            <div class="logo" style="font-size:1.1rem;">SneakersHouseMX</div>
+            <ul class="tablet-nav-links" style="gap:12px;"><li><a href="#" style="font-size:0.55rem;">Catálogo</a></li><li><a href="#" style="font-size:0.55rem;">Marcas</a></li><li><a href="#" style="font-size:0.55rem;">Nosotros</a></li></ul>
+            <div class="cart-icon" style="width:16px;height:16px;font-size:0.45rem;">3</div>
+          </nav>
+          <div style="background:var(--black);padding:24px 18px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);line-height:0.9;">Las Mejores <span style="color:var(--accent);">Sneakers</span></div>
+            <p style="font-size:0.65rem;color:#888;margin:10px 0 16px;line-height:1.6;">Nike, Puma, NB y más.</p>
+            <a class="btn-primary" style="font-size:0.55rem;padding:8px 16px;">Ver Catálogo</a>
+          </div>
+          <div style="background:var(--white);padding:16px 16px;">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+              <div class="product-card"><div class="product-img" style="padding-bottom:80%;"><div class="product-img-inner"><div class="shoe-icon nike"></div></div></div><div class="product-info" style="padding:8px;"><div class="product-brand" style="font-size:0.4rem;">Nike</div><div class="product-name" style="font-size:0.65rem;">Air Max</div><div class="product-price" style="font-size:0.9rem;">$2,890</div></div></div>
+              <div class="product-card"><div class="product-img" style="padding-bottom:80%;"><div class="product-img-inner"><div class="shoe-icon puma"></div></div></div><div class="product-info" style="padding:8px;"><div class="product-brand" style="font-size:0.4rem;">Puma</div><div class="product-name" style="font-size:0.65rem;">RS-X</div><div class="product-price" style="font-size:0.9rem;">$1,990</div></div></div>
+              <div class="product-card"><div class="product-img" style="padding-bottom:80%;"><div class="product-img-inner"><div class="shoe-icon nb"></div></div></div><div class="product-info" style="padding:8px;"><div class="product-brand" style="font-size:0.4rem;">N.B.</div><div class="product-name" style="font-size:0.65rem;">990v5</div><div class="product-price" style="font-size:0.9rem;">$3,490</div></div></div>
+            </div>
+          </div>
+          <div style="background:var(--accent);padding:18px 16px;display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:white;">Ofertas Exclusivas</div>
+            <button class="btn-white" style="font-size:0.55rem;padding:8px 14px;">Ver</button>
+          </div>
+        </div>
+        <div class="tablet-home"></div>
+        <div class="tablet-btn"></div>
+      </div>
+    </div>
+
+    <!-- Mobile mini -->
+    <div>
+      <div class="device-label">📲 Mobile · 375px</div>
+      <div class="mobile-frame" style="max-width:100%;">
+        <div class="mobile-notch"></div>
+        <div class="mobile-screen" style="min-height:500px;">
+          <nav class="mobile-nav" style="padding:10px 16px;">
+            <div class="logo" style="font-size:1rem;">SH<span style="color:var(--accent);">MX</span></div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <div class="cart-icon" style="width:16px;height:16px;font-size:0.45rem;">3</div>
+              <div class="hamburger"><span></span><span></span><span></span></div>
+            </div>
+          </nav>
+          <div style="background:var(--black);padding:20px 16px;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--white);line-height:0.9;margin-bottom:10px;">Las Mejores <span style="color:var(--accent);">Sneakers</span></div>
+            <p style="font-size:0.62rem;color:#888;margin-bottom:14px;line-height:1.6;">Nike, Puma, New Balance en México.</p>
+            <a class="btn-primary" style="font-size:0.55rem;padding:9px 18px;margin:0 auto;">Ver Catálogo</a>
+          </div>
+          <div style="background:var(--white);padding:12px 12px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="product-card"><div class="product-img" style="padding-bottom:90%;"><div class="product-tag" style="font-size:0.4rem;">NUEVO</div><div class="product-img-inner"><div class="shoe-icon nike"></div></div></div><div class="product-info" style="padding:8px;"><div class="product-name" style="font-size:0.65rem;">Air Max 270</div><div class="product-price" style="font-size:0.9rem;">$2,890</div></div></div>
+              <div class="product-card"><div class="product-img" style="padding-bottom:90%;"><div class="product-img-inner"><div class="shoe-icon puma"></div></div></div><div class="product-info" style="padding:8px;"><div class="product-name" style="font-size:0.65rem;">RS-X</div><div class="product-price" style="font-size:0.9rem;">$1,990</div></div></div>
+            </div>
+          </div>
+          <div style="background:var(--accent);padding:16px;text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:white;margin-bottom:8px;">Ofertas Exclusivas</div>
+            <button class="btn-white" style="font-size:0.55rem;padding:8px 16px;">Ver Ofertas</button>
+          </div>
+          <div style="background:var(--black);display:grid;grid-template-columns:repeat(5,1fr);text-align:center;padding:10px 8px;border-top:1px solid #222;">
+            <div class="mobile-nav-item active"><div class="nav-dot"></div><span>Inicio</span></div>
+            <div class="mobile-nav-item"><div class="nav-dot"></div><span>Tienda</span></div>
+            <div class="mobile-nav-item"><div class="nav-dot" style="background:var(--accent);width:24px;height:24px;margin-top:-6px;box-shadow:0 0 0 2px #111;"></div><span>🔍</span></div>
+            <div class="mobile-nav-item"><div class="nav-dot"></div><span>Ofertas</span></div>
+            <div class="mobile-nav-item"><div class="nav-dot"></div><span>Cuenta</span></div>
+          </div>
+        </div>
+        <div class="mobile-home-bar"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showDevice(id) {
+  document.querySelectorAll('.device-section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
